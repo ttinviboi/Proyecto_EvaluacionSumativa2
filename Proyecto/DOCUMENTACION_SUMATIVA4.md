@@ -80,7 +80,7 @@ El usuario de bajo privilegio queda asociado a partir del JWT; no puede asignar 
 
 ## Swagger/OpenAPI
 
-`drf-spectacular` genera OpenAPI 3.0.3. Rutas: `/api/schema/` (schema JSON), `/api/docs/` (Swagger UI) y `/api/redoc/`. El schema indica el esquema HTTP Bearer JWT, parámetros de búsqueda y orden, cuerpos JSON de serializers y ejemplos. En Swagger se obtiene un access token con `POST /api/token/`, se copia el valor de `access` y se usa **Authorize** con `Bearer <access>`; después se pueden ejecutar operaciones protegidas. El endpoint de refresh aparece documentado por separado.
+`drf-spectacular` genera OpenAPI 3.0.3. Rutas: `/api/schema/` (esquema OpenAPI), `/api/docs/` (Swagger UI) y `/api/redoc/`. El esquema describe la autenticación HTTP Bearer JWT, los parámetros de búsqueda y orden, y los cuerpos JSON de cada operación. En Swagger, ejecuta `POST /api/token/` y copia el valor de `access`. En **Authorize**, pega solo ese valor, sin comillas ni el prefijo `Bearer`. Swagger agrega el prefijo al enviar la solicitud. Si el acceso vence, ejecuta `POST /api/token/refresh/` con `refresh` y autoriza con el nuevo `access`.
 
 ## Despliegue AWS
 

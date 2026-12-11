@@ -30,7 +30,7 @@ Las rutas de recursos ofrecen `GET`, `POST`, `PUT`, `PATCH` y `DELETE` según el
 
 ## Autenticación y perfiles
 
-En Swagger, ejecuta `POST /api/token/` con `username` y `password`, copia `access` y pulsa **Authorize** con `Bearer <access>`. Para renovar, envía `{ "refresh": "<refresh>" }` a `/api/token/refresh/`. Los endpoints de recursos requieren un access token vigente.
+En Swagger, ejecuta `POST /api/token/` con `username` y `password`. Pulsa **Authorize** y pega solo el valor de `access`, sin comillas ni el prefijo `Bearer`. Swagger agrega el prefijo al enviar la solicitud. Para renovar, envía `{ "refresh": "<refresh>" }` a `/api/token/refresh/` y autoriza con el nuevo `access`.
 
 - **Administrador:** administra catálogos y todas las reservas; en reservas puede ver el correo asociado. Django nunca serializa contraseñas.
 - **Supervisor:** puede administrar catálogos y todas las reservas, sin campos de correo.

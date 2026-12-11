@@ -6,7 +6,10 @@ class ApiTokenObtainPairView(TokenObtainPairView):
     @extend_schema(
         tags=['Autenticación'],
         summary='Obtener access y refresh token',
-        description='Envía username y password. Usa el access token como `Bearer <token>` en Swagger Authorize.',
+        description=(
+            'Envía username y password. En Swagger, abre **Authorize** y pega solo el valor de '
+            '`access`, sin comillas ni el prefijo `Bearer`. Swagger agrega el prefijo al enviar la solicitud.'
+        ),
     )
     def post(self, request, *args, **kwargs):
         return super().post(request, *args, **kwargs)
