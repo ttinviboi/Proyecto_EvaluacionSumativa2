@@ -1,54 +1,62 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Cine - Cartelera{% endblock %}
-
-{% block header_title %}Cartelera de Cine{% endblock %}
-{% block header_subtitle %}Descubre las mejores películas y estrenos{% endblock %}
+{% block title %}Cartelera | Pantalla+{% endblock %}
+{% block header_title %}Encuentra tu próxima película{% endblock %}
+{% block header_subtitle %}Estrenos, favoritos y recomendaciones en una sola cartelera.{% endblock %}
 
 {% block content %}
-<div class="row">
-    <div class="col-12 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <h2 class="border-bottom pb-2 text-danger mb-0">Películas Disponibles</h2>
-        <div class="d-flex gap-2">
-            <form class="d-flex" role="search" method="get" action="{% url 'cine:buscar' %}">
-                <input class="form-control form-control-sm me-2" type="search" name="q" placeholder="Buscar película..." value="{{ termino|default:'' }}">
-                <button class="btn btn-outline-danger btn-sm" type="submit">Buscar</button>
-            </form>
-        </div>
+<section class="featured-card" aria-label="Película destacada">
+    {% if destacada %}
+    <div class="featured-art" role="img" aria-label="{{ destacada.titulo }}" style="background-image:url('{% static 'img/' %}{{ destacada.imagen }}')"></div>
+    <div class="featured-copy">
+        <span class="eyebrow">{% if destacada.estreno %}ESTRENO DESTACADO{% else %}RECOMENDACIÓN DE HOY{% endif %}</span>
+        <h2>{{ destacada.titulo }}</h2>
+        <div class="featured-meta mb-2">{{ destacada.anio }} <span class="text-lime">·</span> {{ destacada.genero.nombre }} <span class="text-lime">·</span> ★ {{ destacada.calificacion }}/10</div>
+        <p>{{ destacada.sinopsis|truncatechars:180 }}</p>
+        <div><a class="btn lime-button rounded-pill px-4" href="{% url 'cine:detalle_pelicula' destacada.id %}">Ver película</a></div>
     </div>
-</div>
+    {% else %}
+    <div class="featured-copy"><span class="eyebrow">CARTELERA</span><h2>Pronto habrá nuevas películas</h2><p>Estamos preparando la selección para tu próxima función.</p></div>
+    {% endif %}
+</section>
 
-<div class="row g-4">
-    {% for pelicula in peliculas %}
-    <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm">
-            <img src="{% static 'img/' %}{{ pelicula.imagen }}" class="card-img-top" alt="{{ pelicula.titulo }}" style="height: 250px; object-fit: cover;">
+<section aria-labelledby="catalog-title">
+    <div class="section-heading">
+        <div><h2 id="catalog-title">Explora la cartelera</h2><p>Elige un género o busca por título.</p></div>
+        <form class="input-group dark-search" role="search" method="get" action="{% url 'cine:buscar' %}">
+            <input class="form-control" type="search" name="q" placeholder="Buscar película..." value="{{ termino|default:'' }}" aria-label="Buscar película">
+            <button class="btn lime-button" type="submit">Buscar</button>
+        </form>
+    </div>
 
-            <div class="card-body d-flex flex-column">
-                <h5 class="card-title fw-bold">{{ pelicula.titulo }}</h5>
-                <h6 class="card-subtitle mb-2 text-muted">{{ pelicula.genero.nombre }} ({{ pelicula.anio }})</h6>
+    <nav class="genre-row" aria-label="Filtrar por género">
+        <a class="genre-chip {% if not genero_activo %}active{% endif %}" href="{% url 'cine:cartelera' %}">Todo</a>
+        {% for genero in generos %}
+        <a class="genre-chip {% if genero_activo == genero.id %}active{% endif %}" href="{% url 'cine:cartelera' %}?genero={{ genero.id }}">{{ genero.nombre }}</a>
+        {% endfor %}
+    </nav>
 
-                <p class="card-text small text-truncate">{{ pelicula.sinopsis }}</p>
-
-                <div class="mt-auto">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="badge bg-success">Calificación: {{ pelicula.calificacion }}/10</span>
-                        {% if pelicula.estreno %}
-                            <span class="badge bg-danger">ESTRENO</span>
-                        {% endif %}
-                    </div>
-                    <div class="d-flex gap-2">
-                        <a href="{% url 'cine:detalle_pelicula' pelicula.id %}" class="btn btn-outline-danger btn-sm flex-fill">Ver Ficha</a>
-                    </div>
+    <div class="movie-grid">
+        {% for pelicula in peliculas %}
+        <article class="movie-card">
+            <a class="text-decoration-none" href="{% url 'cine:detalle_pelicula' pelicula.id %}">
+                <div class="poster-wrap">
+                    <img class="movie-poster" src="{% static 'img/' %}{{ pelicula.imagen }}" alt="Afiche de {{ pelicula.titulo }}" loading="lazy">
+                    <span class="poster-score">★ {{ pelicula.calificacion }}</span>
+                    {% if pelicula.estreno %}<span class="poster-badge">Estreno</span>{% endif %}
+                    <span class="poster-shade"></span>
                 </div>
-            </div>
-        </div>
+                <div class="movie-info">
+                    <h3>{{ pelicula.titulo }}</h3>
+                    <p>{{ pelicula.genero.nombre }} <span class="text-lime">·</span> {{ pelicula.anio }}</p>
+                    <span class="movie-detail-link">Ver ficha <span aria-hidden="true">→</span></span>
+                </div>
+            </a>
+        </article>
+        {% empty %}
+        <div class="empty-state">No encontramos películas con esos filtros.</div>
+        {% endfor %}
     </div>
-    {% empty %}
-    <div class="col-12">
-        <p class="text-muted">No hay películas registradas en la cartelera.</p>
-    </div>
-    {% endfor %}
-</div>
+</section>
 {% endblock %}

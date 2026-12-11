@@ -1,41 +1,52 @@
 # Documentación del uso de inteligencia artificial
 
-## Herramienta y propósito
+## Propósito y supervisión
 
-Se utilizó ChatGPT/Codex como apoyo para revisar la pauta de la Evaluación Sumativa 2, completar la documentación del proyecto Django y preparar contenido de demostración. La IA ayudó a identificar los componentes que debían quedar visibles para la revisión: modelos relacionales, migraciones, consultas ORM, administración, carga de datos y despliegue.
+Se utilizó ChatGPT/Codex como apoyo para contrastar las pautas de las Evaluaciones Sumativas 2, 3 y 4 con el proyecto Django, identificar brechas, proponer ajustes de documentación y preparar datos de demostración. Las sugerencias se revisaron frente al código y el comportamiento del sitio. El estudiante mantiene la responsabilidad de explicar y defender el funcionamiento.
 
-## Solicitud de trabajo registrada
+## Solicitudes representativas
 
-> Revisa la pauta de la Evaluación Sumativa 2 y el proyecto Django adjunto; identifica brechas y complétalo para cubrir persistencia relacional, Django ORM/Admin, variables de entorno, navegación, evidencia y despliegue documentado.
+- Evaluación Sumativa 2: “Revisa la pauta y el proyecto Django; identifica brechas de persistencia relacional, modelos, ORM, migraciones, variables de entorno, documentación y despliegue. Propón cambios concretos y evidencia verificable.”
+- Evaluación Sumativa 3: “Contrasta el proyecto Django con la pauta; identifica brechas de login y recuperación por correo, perfiles y permisos, paneles, dos mantenedores CRUD, una transacción relacional, migraciones, despliegue y evidencias. Propón cambios concretos y documenta qué se implementó y cómo se verifica.”
+- Evaluación Sumativa 4: “Extiende el proyecto con Django REST Framework y JWT; implementa CRUD REST para los mantenedores y la transacción, restringe los datos de reserva según el perfil, documenta la API con Swagger/OpenAPI y aplica validación y manejo seguro de errores. Sugiere mejoras del frontend de cartelera con estética de streaming sin usar logos de terceros.”
 
-## Aportes asistidos por IA
+## Aplicación práctica
 
-- Revisión de la estructura y contraste con los requisitos de evaluación.
-- Apoyo en la implementación y documentación de los módulos `noticias` y `cine`, sus modelos relacionados y vistas con consultas ORM.
-- Apoyo en los comandos para cargar los datos JSON de ejemplo y en la configuración documentada de Django Admin.
-- Preparación de textos y registros de demostración para noticias y películas.
-- Redacción de instrucciones de instalación, configuración mediante `.env`, migración y despliegue.
+La asistencia se aplicó y revisó en:
 
-## Revisión y responsabilidad
+- `gestion/models.py`: modelo `Reserva`, claves foráneas, estados y restricción única.
+- `gestion/forms.py`: validación de cantidad, fecha, duplicados y formularios de mantenedores/cuentas.
+- `gestion/views.py`: roles, autorización de vistas, paneles, mantenedores y reservas.
+- `gestion/migrations/0001_initial.py`: creación de Reserva y relaciones con usuario y película.
+- Rutas de cuentas, plantillas Django/Bootstrap, README e informe técnico.
+- `api/serializers.py`: serialización JSON, validación de reserva, calificación, año y rutas locales de imágenes.
+- `api/permissions.py` y `api/views.py`: acceso JWT, separación de Administrador/Supervisor/Administrativo, filtro de reservas por propietario y ViewSets CRUD.
+- `api/urls.py`, `mi_proyecto/urls.py` y settings: rutas de token/refresh, Swagger/OpenAPI, JSON-only y expiraciones JWT.
+- `mi_proyecto/middleware.py`: error interno genérico JSON para endpoints API.
+- `static/css/site.css` y plantillas: interfaz de cartelera original en tema oscuro inspirada en catálogos de streaming, sin marca ni recursos gráficos de terceros.
+- `DOCUMENTACION_SUMATIVA4.md`: arquitectura, endpoints, seguridad y flujo de autorización Swagger.
 
-El resultado se contrastó con la estructura del código, los modelos, las migraciones y el despliegue del proyecto. Las salidas de IA se trataron como propuestas que debían revisarse; el uso de IA no reemplaza la explicación del estudiante sobre el funcionamiento del código ni la demostración presencial. Los datos de noticias y películas son contenido de muestra.
+Se contrastaron las migraciones y vistas con el proyecto y se revisaron páginas en la instancia EC2. El estudiante informó haber completado satisfactoriamente el flujo de recuperación de contraseña, incluyendo el cambio de clave y el nuevo inicio de sesión.
 
-## Archivos de migración incluidos
+## Correo de recuperación
 
-- `noticias/migrations/0001_initial.py`: crea `Categoria` y `Noticia`, incluida su relación mediante clave foránea.
-- `cine/migrations/0001_initial.py`: crea `Genero` y `Pelicula`, incluida su relación mediante clave foránea.
-- `noticias/migrations/__init__.py` y `cine/migrations/__init__.py`: identifican los paquetes de migración.
+El despliegue utiliza Gmail SMTP con STARTTLS en el puerto 587. La conexión autenticada se verificó en la instancia y el estudiante probó la recepción y el flujo de recuperación. La contraseña de aplicación y demás variables privadas permanecen en el archivo `.env` del servidor; no se incluyen en GitHub ni en esta documentación. El backend de consola se reserva para desarrollo local.
 
-Para mostrar o aplicar las migraciones desde la carpeta `Proyecto/`:
+## Migraciones incluidas
+
+- `noticias/migrations/0001_initial.py`: crea `Categoria` y `Noticia`.
+- `cine/migrations/0001_initial.py`: crea `Genero` y `Pelicula`.
+- `gestion/migrations/0001_initial.py`: crea `Reserva`, sus claves foráneas y su restricción de unicidad.
+
+Comandos para revisar y aplicar el esquema desde `Proyecto/`:
 
 ```bash
 python manage.py showmigrations
 python manage.py migrate
 ```
 
+Las respuestas de IA se trataron como propuestas y no como evidencia de ejecución. No se registran ni publican contraseñas, tokens de recuperación ni secretos SMTP.
 
-## Apoyo de IA para la Evaluación Sumativa 3
+## Revisión de seguridad de la API (Sumativa 4)
 
-Se usó ChatGPT/Codex para desglosar la pauta en componentes de autenticación, grupos y permisos, paneles por perfil, recuperación con token por correo, mantenedores CRUD, una transacción y su documentación. Se aplicaron sugerencias al código de `gestion/`, al enrutamiento de cuentas, a los formularios Django y a las plantillas Bootstrap. La transacción seleccionada es la reserva de cine, relacionada con el usuario autenticado y una película; el sistema valida fecha, cantidad y duplicados.
-
-El comportamiento de SMTP depende de credenciales privadas que debe proporcionar y configurar el estudiante. El backend de consola se deja como opción de desarrollo; por sí solo no entrega un correo a una bandeja real. Los perfiles y sus restricciones se describen en el README y se implementan mediante grupos Django y controles del servidor.
+Recomendaciones aplicadas: exigir JWT a las rutas de recursos; limitar `queryset` de reservas al propietario para perfiles de menor privilegio; mantener las contraseñas fuera de los serializers; ocultar correo y otros campos personales a usuarios ordinarios; permitir administración global solo a roles gestores; validar fechas, cantidades, duplicados, calificaciones, años y rutas de imágenes; devolver errores genéricos sin trazas; mantener tokens temporales y no persistir la autorización de Swagger en el almacenamiento del navegador. La configuración Django se revisó con `manage.py check` y el esquema se generó/validó con `manage.py spectacular --validate`.

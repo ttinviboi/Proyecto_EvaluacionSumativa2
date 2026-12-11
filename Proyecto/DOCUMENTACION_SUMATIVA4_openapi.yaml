@@ -1,0 +1,1356 @@
+openapi: 3.0.3
+info:
+  title: Portal de Noticias y Cine API
+  version: 1.0.0
+  description: API REST de catálogo y reservas. Todas las rutas de recursos requieren
+    JWT. Los perfiles Administrativo consultan solo sus propias reservas; Administrador
+    y Supervisor gestionan la operación según sus permisos. Las contraseñas nunca
+    se serializan y el correo se reserva al perfil Administrador.
+paths:
+  /api/categorias/:
+    get:
+      operationId: categorias_list
+      summary: Listar categorías
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - Mantenedores
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCategoriaList'
+          description: ''
+    post:
+      operationId: categorias_create
+      summary: Crear categoría
+      tags:
+      - Mantenedores
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoriaRequest'
+            examples:
+              NuevaCategoría:
+                value:
+                  nombre: Ciencia ficción
+                summary: Nueva categoría
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Categoria'
+          description: ''
+  /api/categorias/{id}/:
+    get:
+      operationId: categorias_retrieve
+      summary: Obtener una categoría
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este Categoría.
+        required: true
+      tags:
+      - Mantenedores
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Categoria'
+          description: ''
+    put:
+      operationId: categorias_update
+      summary: Reemplazar categoría
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este Categoría.
+        required: true
+      tags:
+      - Mantenedores
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoriaRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Categoria'
+          description: ''
+    patch:
+      operationId: categorias_partial_update
+      summary: Modificar categoría
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este Categoría.
+        required: true
+      tags:
+      - Mantenedores
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoriaRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Categoria'
+          description: ''
+    delete:
+      operationId: categorias_destroy
+      summary: Eliminar categoría
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este Categoría.
+        required: true
+      tags:
+      - Mantenedores
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/generos/:
+    get:
+      operationId: generos_list
+      summary: Listar géneros
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - Mantenedores
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedGeneroList'
+          description: ''
+    post:
+      operationId: generos_create
+      summary: Crear género
+      tags:
+      - Mantenedores
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneroRequest'
+            examples:
+              NuevoGénero:
+                value:
+                  nombre: Drama
+                summary: Nuevo género
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Genero'
+          description: ''
+  /api/generos/{id}/:
+    get:
+      operationId: generos_retrieve
+      summary: Obtener un género
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este Género.
+        required: true
+      tags:
+      - Mantenedores
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Genero'
+          description: ''
+    put:
+      operationId: generos_update
+      summary: Reemplazar género
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este Género.
+        required: true
+      tags:
+      - Mantenedores
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneroRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Genero'
+          description: ''
+    patch:
+      operationId: generos_partial_update
+      summary: Modificar género
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este Género.
+        required: true
+      tags:
+      - Mantenedores
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedGeneroRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Genero'
+          description: ''
+    delete:
+      operationId: generos_destroy
+      summary: Eliminar género
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este Género.
+        required: true
+      tags:
+      - Mantenedores
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/noticias/:
+    get:
+      operationId: noticias_list
+      summary: Listar noticias
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - Contenido
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedNoticiaList'
+          description: ''
+    post:
+      operationId: noticias_create
+      summary: Crear noticia
+      tags:
+      - Contenido
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NoticiaRequest'
+            examples:
+              NuevaNoticia:
+                value:
+                  titulo: Estreno de la semana
+                  categoria: 1
+                  fecha: '2026-12-11'
+                  resumen: Resumen breve para la portada.
+                  contenido: Contenido completo de la noticia.
+                  destacado: true
+                  imagen: noticias/estreno.jpg
+                summary: Nueva noticia
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Noticia'
+          description: ''
+  /api/noticias/{id}/:
+    get:
+      operationId: noticias_retrieve
+      summary: Obtener noticia
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este Noticia.
+        required: true
+      tags:
+      - Contenido
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Noticia'
+          description: ''
+    put:
+      operationId: noticias_update
+      summary: Reemplazar noticia
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este Noticia.
+        required: true
+      tags:
+      - Contenido
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NoticiaRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Noticia'
+          description: ''
+    patch:
+      operationId: noticias_partial_update
+      summary: Modificar noticia
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este Noticia.
+        required: true
+      tags:
+      - Contenido
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedNoticiaRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Noticia'
+          description: ''
+    delete:
+      operationId: noticias_destroy
+      summary: Eliminar noticia
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este Noticia.
+        required: true
+      tags:
+      - Contenido
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/peliculas/:
+    get:
+      operationId: peliculas_list
+      summary: Listar películas
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - Contenido
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPeliculaList'
+          description: ''
+    post:
+      operationId: peliculas_create
+      summary: Crear película
+      tags:
+      - Contenido
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PeliculaRequest'
+            examples:
+              NuevaPelícula:
+                value:
+                  titulo: Horizonte
+                  director: A. Ejemplo
+                  genero: 1
+                  anio: 2026
+                  calificacion: '8.2'
+                  sinopsis: Una historia de ciencia ficción.
+                  estreno: true
+                  imagen: cine/horizonte.jpg
+                summary: Nueva película
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pelicula'
+          description: ''
+  /api/peliculas/{id}/:
+    get:
+      operationId: peliculas_retrieve
+      summary: Obtener película
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este Película.
+        required: true
+      tags:
+      - Contenido
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pelicula'
+          description: ''
+    put:
+      operationId: peliculas_update
+      summary: Reemplazar película
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este Película.
+        required: true
+      tags:
+      - Contenido
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PeliculaRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pelicula'
+          description: ''
+    patch:
+      operationId: peliculas_partial_update
+      summary: Modificar película
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este Película.
+        required: true
+      tags:
+      - Contenido
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPeliculaRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pelicula'
+          description: ''
+    delete:
+      operationId: peliculas_destroy
+      summary: Eliminar película
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este Película.
+        required: true
+      tags:
+      - Contenido
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/reservas/:
+    get:
+      operationId: reservas_list
+      summary: Listar reservas permitidas por perfil
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - Transacciones
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedReservaUsuarioList'
+          description: ''
+    post:
+      operationId: reservas_create
+      description: Usuarios autenticados crean y consultan sus propias reservas. La
+        identidad se toma del token. Administrador y Supervisor pueden ver y administrar
+        todas; solo Administrador recibe los campos de correo del usuario.
+      summary: Crear reserva
+      tags:
+      - Transacciones
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservaUsuarioRequest'
+            examples:
+              NuevaReserva:
+                value:
+                  pelicula: 1
+                  fecha: '2026-12-20'
+                  cantidad: 2
+                summary: Nueva reserva
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservaUsuario'
+          description: ''
+  /api/reservas/{id}/:
+    get:
+      operationId: reservas_retrieve
+      summary: Obtener reserva
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este reserva.
+        required: true
+      tags:
+      - Transacciones
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservaUsuario'
+          description: ''
+    put:
+      operationId: reservas_update
+      summary: Reemplazar reserva
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este reserva.
+        required: true
+      tags:
+      - Transacciones
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservaUsuarioRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservaUsuario'
+          description: ''
+    patch:
+      operationId: reservas_partial_update
+      summary: Modificar reserva
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este reserva.
+        required: true
+      tags:
+      - Transacciones
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedReservaUsuarioRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservaUsuario'
+          description: ''
+    delete:
+      operationId: reservas_destroy
+      summary: Eliminar reserva
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este reserva.
+        required: true
+      tags:
+      - Transacciones
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/token/:
+    post:
+      operationId: token_create
+      description: Envía username y password. Usa el access token como `Bearer <token>`
+        en Swagger Authorize.
+      summary: Obtener access y refresh token
+      tags:
+      - Autenticación
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPairRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenObtainPair'
+          description: ''
+  /api/token/refresh/:
+    post:
+      operationId: token_refresh_create
+      description: Envía el refresh token vigente para recibir un access token nuevo.
+      summary: Renovar access token
+      tags:
+      - Autenticación
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+components:
+  schemas:
+    Categoria:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 100
+      required:
+      - id
+      - nombre
+    CategoriaRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 100
+      required:
+      - nombre
+    EstadoEnum:
+      enum:
+      - pendiente
+      - confirmada
+      - cancelada
+      type: string
+      description: |-
+        * `pendiente` - Pendiente
+        * `confirmada` - Confirmada
+        * `cancelada` - Cancelada
+    Genero:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 100
+      required:
+      - id
+      - nombre
+    GeneroRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 100
+      required:
+      - nombre
+    Noticia:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        titulo:
+          type: string
+          maxLength: 200
+        categoria:
+          type: integer
+          title: Categoría
+        categoria_nombre:
+          type: string
+          readOnly: true
+        fecha:
+          type: string
+          format: date
+        resumen:
+          type: string
+        contenido:
+          type: string
+        destacado:
+          type: boolean
+        imagen:
+          type: string
+          description: 'Ruta relativa dentro de static/img/, ej: noticias/django.jfif'
+          maxLength: 255
+      required:
+      - categoria
+      - categoria_nombre
+      - contenido
+      - fecha
+      - id
+      - imagen
+      - resumen
+      - titulo
+    NoticiaRequest:
+      type: object
+      properties:
+        titulo:
+          type: string
+          minLength: 1
+          maxLength: 200
+        categoria:
+          type: integer
+          title: Categoría
+        fecha:
+          type: string
+          format: date
+        resumen:
+          type: string
+          minLength: 1
+        contenido:
+          type: string
+          minLength: 1
+        destacado:
+          type: boolean
+        imagen:
+          type: string
+          minLength: 1
+          description: 'Ruta relativa dentro de static/img/, ej: noticias/django.jfif'
+          maxLength: 255
+      required:
+      - categoria
+      - contenido
+      - fecha
+      - imagen
+      - resumen
+      - titulo
+    PaginatedCategoriaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Categoria'
+    PaginatedGeneroList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Genero'
+    PaginatedNoticiaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Noticia'
+    PaginatedPeliculaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Pelicula'
+    PaginatedReservaUsuarioList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReservaUsuario'
+    PatchedCategoriaRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 100
+    PatchedGeneroRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 100
+    PatchedNoticiaRequest:
+      type: object
+      properties:
+        titulo:
+          type: string
+          minLength: 1
+          maxLength: 200
+        categoria:
+          type: integer
+          title: Categoría
+        fecha:
+          type: string
+          format: date
+        resumen:
+          type: string
+          minLength: 1
+        contenido:
+          type: string
+          minLength: 1
+        destacado:
+          type: boolean
+        imagen:
+          type: string
+          minLength: 1
+          description: 'Ruta relativa dentro de static/img/, ej: noticias/django.jfif'
+          maxLength: 255
+    PatchedPeliculaRequest:
+      type: object
+      properties:
+        titulo:
+          type: string
+          minLength: 1
+          maxLength: 200
+        director:
+          type: string
+          minLength: 1
+          maxLength: 150
+        genero:
+          type: integer
+          title: Género
+        anio:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          title: Año
+        calificacion:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,1})?$
+        sinopsis:
+          type: string
+          minLength: 1
+        estreno:
+          type: boolean
+        imagen:
+          type: string
+          minLength: 1
+          description: 'Ruta relativa dentro de static/img/, ej: cine/inception.jpg'
+          maxLength: 255
+    PatchedReservaUsuarioRequest:
+      type: object
+      description: Public operational fields only; no email, password or personal
+        user fields.
+      properties:
+        pelicula:
+          type: integer
+        fecha:
+          type: string
+          format: date
+          title: Fecha de función
+        cantidad:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          title: Entradas
+    Pelicula:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        titulo:
+          type: string
+          maxLength: 200
+        director:
+          type: string
+          maxLength: 150
+        genero:
+          type: integer
+          title: Género
+        genero_nombre:
+          type: string
+          readOnly: true
+        anio:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          title: Año
+        calificacion:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,1})?$
+        sinopsis:
+          type: string
+        estreno:
+          type: boolean
+        imagen:
+          type: string
+          description: 'Ruta relativa dentro de static/img/, ej: cine/inception.jpg'
+          maxLength: 255
+      required:
+      - anio
+      - calificacion
+      - director
+      - genero
+      - genero_nombre
+      - id
+      - imagen
+      - sinopsis
+      - titulo
+    PeliculaRequest:
+      type: object
+      properties:
+        titulo:
+          type: string
+          minLength: 1
+          maxLength: 200
+        director:
+          type: string
+          minLength: 1
+          maxLength: 150
+        genero:
+          type: integer
+          title: Género
+        anio:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          title: Año
+        calificacion:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,1})?$
+        sinopsis:
+          type: string
+          minLength: 1
+        estreno:
+          type: boolean
+        imagen:
+          type: string
+          minLength: 1
+          description: 'Ruta relativa dentro de static/img/, ej: cine/inception.jpg'
+          maxLength: 255
+      required:
+      - anio
+      - calificacion
+      - director
+      - genero
+      - imagen
+      - sinopsis
+      - titulo
+    ReservaUsuario:
+      type: object
+      description: Public operational fields only; no email, password or personal
+        user fields.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        pelicula:
+          type: integer
+        pelicula_titulo:
+          type: string
+          readOnly: true
+        fecha:
+          type: string
+          format: date
+          title: Fecha de función
+        cantidad:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          title: Entradas
+        estado:
+          allOf:
+          - $ref: '#/components/schemas/EstadoEnum'
+          readOnly: true
+        creada:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - creada
+      - estado
+      - fecha
+      - id
+      - pelicula
+      - pelicula_titulo
+    ReservaUsuarioRequest:
+      type: object
+      description: Public operational fields only; no email, password or personal
+        user fields.
+      properties:
+        pelicula:
+          type: integer
+        fecha:
+          type: string
+          format: date
+          title: Fecha de función
+        cantidad:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          title: Entradas
+      required:
+      - fecha
+      - pelicula
+    TokenObtainPair:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          readOnly: true
+      required:
+      - access
+      - refresh
+    TokenObtainPairRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          writeOnly: true
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - password
+      - username
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+      required:
+      - access
+    TokenRefreshRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - refresh
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+tags:
+- name: Mantenedores
+  description: Categorías y géneros.
+- name: Contenido
+  description: Noticias y películas.
+- name: Transacciones
+  description: Reservas del negocio.
+- name: Autenticación
+  description: Emisión y renovación de tokens JWT.

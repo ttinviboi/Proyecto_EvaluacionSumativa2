@@ -27,6 +27,7 @@ ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='127.0.0.1,localhost', cast=Csv(
 # Application definition
 
 INSTALLED_APPS = [
+    'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
@@ -35,6 +36,10 @@ INSTALLED_APPS = [
     'noticias',
     'cine',
     'gestion.apps.GestionConfig',
+    'rest_framework',
+    'rest_framework_simplejwt',
+    'drf_spectacular',
+    'api.apps.ApiConfig',
 ]
 
 MIDDLEWARE = [
@@ -45,6 +50,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'mi_proyecto.middleware.ApiJsonExceptionMiddleware',
 ]
 
 ROOT_URLCONF = 'mi_proyecto.urls'
@@ -158,3 +164,55 @@ DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='portal@localhost')
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# API: JSON-only responses, JWT required by default and explicit API schema.
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.IsAuthenticated',
+    ),
+    'DEFAULT_RENDERER_CLASSES': (
+        'rest_framework.renderers.JSONRenderer',
+    ),
+    'DEFAULT_PARSER_CLASSES': (
+        'rest_framework.parsers.JSONParser',
+    ),
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_FILTER_BACKENDS': (
+        'rest_framework.filters.SearchFilter',
+        'rest_framework.filters.OrderingFilter',
+    ),
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 20,
+}
+
+from datetime import timedelta
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=15),
+    'REFRESH_TOKEN_LIFETIME': timedelta(hours=8),
+    'AUTH_HEADER_TYPES': ('Bearer',),
+    'UPDATE_LAST_LOGIN': False,
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Portal de Noticias y Cine API',
+    'DESCRIPTION': (
+        'API REST de catálogo y reservas. Todas las rutas de recursos requieren JWT. '
+        'Los perfiles Administrativo consultan solo sus propias reservas; '
+        'Administrador y Supervisor gestionan la operación según sus permisos. '
+        'Las contraseñas nunca se serializan y el correo se reserva al perfil Administrador.'
+    ),
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    'COMPONENT_SPLIT_REQUEST': True,
+    'SWAGGER_UI_SETTINGS': {'deepLinking': True, 'persistAuthorization': False},
+    'TAGS': [
+        {'name': 'Mantenedores', 'description': 'Categorías y géneros.'},
+        {'name': 'Contenido', 'description': 'Noticias y películas.'},
+        {'name': 'Transacciones', 'description': 'Reservas del negocio.'},
+        {'name': 'Autenticación', 'description': 'Emisión y renovación de tokens JWT.'},
+    ],
+}
