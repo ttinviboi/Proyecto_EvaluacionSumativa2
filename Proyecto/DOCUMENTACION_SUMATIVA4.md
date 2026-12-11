@@ -84,15 +84,9 @@ El usuario de bajo privilegio queda asociado a partir del JWT; no puede asignar 
 
 ## Despliegue AWS
 
-La aplicación se ejecuta en una instancia EC2 de AWS Academy, dentro de `us-east-1`, con Ubuntu, entorno virtual Python, Gunicorn, Nginx y MySQL. Para la evidencia final se deben registrar la IP pública vigente, estado de EC2, conexión remota, servicio Django activo, base MySQL y acceso remoto a `/api/docs/`. La IP puede cambiar al detener/iniciar la instancia; consultar la consola EC2 antes de presentar.
+La aplicación se ejecuta en una instancia EC2 de AWS Academy, en `us-east-1`, con Ubuntu, entorno virtual Python, Gunicorn, Nginx y MySQL. Al 11 de diciembre de 2026, la IP comprobada es `44.200.228.54`. Los enlaces públicos son `http://44.200.228.54/cine/`, `http://44.200.228.54/api/docs/` y `http://44.200.228.54/api/schema/`. La IP puede cambiar al detener/iniciar la instancia; confirmar la dirección en EC2 antes de presentar.
 
-Evidencias por completar con capturas de la instancia activa:
-
-1. EC2 activa y su IP/DNS públicos.
-2. Terminal de EC2 con el virtualenv/proyecto y estado del servicio.
-3. Swagger abierto desde el host público y operación protegida ejecutada con JWT.
-4. Respuesta JSON y códigos HTTP de un endpoint.
-5. MySQL con tablas del dominio y migraciones aplicadas.
+Comprobaciones HTTP realizadas desde el equipo de trabajo el 11 de diciembre de 2026: `/api/docs/` respondió `200 text/html` y `/api/schema/` respondió `200 application/vnd.oai.openapi`. En la instancia se verificaron `/cine/` y Swagger con `200`, `/api/schema/` con `200`, y `/api/peliculas/` sin token con `401 application/json` (acceso protegido esperado). `/api/token/` con GET entrega `405` porque el endpoint acepta POST. La instancia fue actualizada desde la rama `sumativa4`, las dependencias se instalaron, las migraciones quedaron al día y Gunicorn fue reiniciado. No se incluyen credenciales ni datos secretos en el paquete.
 
 ## Uso de inteligencia artificial
 
